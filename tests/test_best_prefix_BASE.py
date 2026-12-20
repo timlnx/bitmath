@@ -65,6 +65,17 @@ Prior to 2.0.0 this returned Byte(2).
         expected = bitmath.KiB(1)
         self.assertEqual(bitmath.best_prefix(bm1), expected)
 
+    def test_bit_family_keeps_exact_prefix(self):
+        """best_prefix_base: a bit-family unit already at a prefix keeps its scale"""
+        cases = [
+            (bitmath.Mib(1), "1.0 Mib"),
+            (bitmath.Kib(1), "1.0 Kib"),
+            (bitmath.Mb(1), "1.0 Mb"),
+            (bitmath.kb(1), "1.0 kb"),
+        ]
+        for value, expected in cases:
+            self.assertEqual(str(value.best_prefix()), expected)
+
     # Negative Tests - reference: github issue #55
     #
     # For instances where x in set { b | 0 <= abs(b) < 8 } where b is
