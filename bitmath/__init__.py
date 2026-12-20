@@ -522,7 +522,8 @@ always return a Byte-family result.
         _steps, _base = _resolve_prefix_table(system)
 
         # Index of the string of the best prefix in the STEPS list
-        _index = int(math.log(abs(_inst.bytes), _base))
+        _magnitude = abs(self.bits) if isinstance(self, Bit) else abs(_inst.bytes)
+        _index = int(math.log(_magnitude, _base))
 
         # Recall that the log() function returns >= 0. This doesn't
         # map to the STEPS list 1:1. That is to say, 0 is handled with
